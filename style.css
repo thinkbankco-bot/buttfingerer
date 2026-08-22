@@ -448,8 +448,8 @@ footer{background:var(--navy);color:var(--cream);padding:60px 0 60px;border-top:
 .gate-card .fine{font-family:var(--type);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-top:16px}
 
 /* ---------- reveal ---------- */
-.reveal{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.reveal:not(.in){opacity:0;transform:translateY(24px)}
+.reveal{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.reveal:not(.in){opacity:0;transform:translateY(18px)}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
 
 /* ---------- crumbs canvas ---------- */

@@ -397,9 +397,10 @@ function setupEggs() {
 
 /* ---------- reveal on scroll ---------- */
 function setupReveal() {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('donut-row')) $('#donut').classList.add('on'); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('donut-row')) $('#donut').classList.add('on'); } }), { threshold: 0, rootMargin: '0px 0px 320px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
   const d = $('.donut-row'); if (d) io.observe(d);
+  setTimeout(() => { $$('.reveal:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight + 200) el.classList.add('in'); }); }, 6000);
 }
 
 /* ---------- nav ---------- */

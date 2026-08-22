@@ -10,7 +10,7 @@ const CONFIG = {
   chartUrl: 'https://dexscreener.com/solana/7zRaYBkbqAfLips9q3j6FQUbMgmg5QeRCuph4xatpump', // footer Chart link
   x: '',                  // <- https://x.com/yourhandle
   telegram: '',           // <- https://t.me/yourgroup
-  siteUrl: 'https://thinkbankco-bot.github.io/buttfingerer',            // <- https://buttfingerer.xyz (used in share text)
+  siteUrl: 'https://buttfingerer.fun',            // <- https://buttfingerer.xyz (used in share text)
   currentMilestone: 0,    // index (0-based) of the roadmap step we're on; -1 = none
   headlineIndex: 0, ledeIndex: 1, ctaIndex: 0, gateIndex: 0,
   gate: true,             // show the knuckle-verification gate once per session

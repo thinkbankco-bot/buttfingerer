@@ -298,7 +298,10 @@ p{margin:0 0 1em}
 .case{break-inside:avoid;display:inline-block;width:100%;margin:0 0 22px;background:#fff;border:2px solid var(--choc);box-shadow:var(--hard-sm);position:relative;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .case:nth-child(3n+1){transform:rotate(-.8deg)}.case:nth-child(3n+2){transform:rotate(.6deg)}.case:nth-child(3n){transform:rotate(-.3deg)}
 .case:hover{transform:rotate(0) translateY(-6px);box-shadow:var(--hard);z-index:2}
-.case img{width:100%;height:auto;border-bottom:2px solid var(--choc);background:var(--cream)}
+.case img{width:100%;height:auto;border-bottom:2px solid var(--choc);background:linear-gradient(110deg,var(--cream) 30%,#fff 50%,var(--cream) 70%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;opacity:.35;transition:opacity .35s ease}
+.case img.loaded{animation:none;opacity:1;background:var(--cream)}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.lb-inner img{opacity:.2;transition:opacity .3s}.lb-inner img.loaded{opacity:1}
 .case-open{position:absolute;inset:0;background:none;border:0;cursor:pointer;z-index:1;border-radius:0}
 .case-open:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .case .body{padding:12px 14px 14px}

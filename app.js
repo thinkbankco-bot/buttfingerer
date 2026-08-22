@@ -253,10 +253,11 @@ function renderSightings() {
   const grid = $('#sightingsGrid');
   grid.innerHTML = SIGHTINGS.map((s, i) => `<article class="case clickable" data-i="${i}" data-cat="${s.cat}">
       <button type="button" class="case-open" aria-label="Open exhibit ${esc(s.evidence_id)}: ${esc(s.title)}"></button>
-      <img src="${s.thumb}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async">
+      <img src="${s.thumb}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="${i < 6 ? 'eager' : 'lazy'}" fetchpriority="${i < 3 ? 'high' : 'auto'}" decoding="async" onload="this.classList.add('loaded')">
       <div class="eid">${esc(s.evidence_id)}</div><div class="tag">${esc(s.cat)}</div>
       <div class="body"><h3>${esc(s.title)}</h3><div class="ww">${esc(s.where_when)}</div><p>${esc(s.caption)}</p></div>
     </article>`).join('');
+  $$('.case img').forEach(im => { if (im.complete && im.naturalWidth > 0) im.classList.add('loaded'); });
   grid.addEventListener('click', e => { const c = e.target.closest('.case'); if (c) openLB(+c.dataset.i); });
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
@@ -268,7 +269,7 @@ function renderSightings() {
   const lb = $('#lightbox');
   const show = () => {
     const s = lbList[lbIndex];
-    $('#lbImg').src = s.full; $('#lbImg').alt = s.alt || ''; $('#lbEid').textContent = 'EXHIBIT ' + s.evidence_id; $('#lbTitle').textContent = s.title; $('#lbWw').textContent = s.where_when; $('#lbCap').textContent = s.caption;
+    const li = $('#lbImg'); li.classList.remove('loaded'); li.onload = () => li.classList.add('loaded'); li.src = s.full; li.alt = s.alt || ''; if (li.complete && li.naturalWidth > 0) li.classList.add('loaded'); $('#lbEid').textContent = 'EXHIBIT ' + s.evidence_id; $('#lbTitle').textContent = s.title; $('#lbWw').textContent = s.where_when; $('#lbCap').textContent = s.caption;
     $('#lbDownload').href = s.jpg; $('#lbDownload').setAttribute('download', `buttfingerer-${s.evidence_id}.${s.jpg.startsWith('data:image/webp') ? 'webp' : 'jpg'}`);
     $('#lbShare').href = 'https://x.com/intent/post?text=' + encodeURIComponent(`${s.title} — ${s.caption} $BUTTFINGERER ${CONFIG.siteUrl || ''}`.trim());
   };
